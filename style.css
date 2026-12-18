@@ -1,0 +1,144 @@
+:root {
+  --blue: #2f4bdb;
+  --blue-dark: #1b2a8a;
+  --teal: #22c3a6;
+  --ink: #0b0f1a;
+  --muted: #4b5563;
+  --bg: #ffffff;
+  --soft: #f3f5ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ---------- Header ---------- */
+.topbar {
+  background: linear-gradient(100deg, #5b4bdb, var(--teal));
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: .95rem;
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+}
+.topbar a { font-weight: 700; text-decoration: underline; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 14px 6vw;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.25rem; }
+.logo b { color: var(--blue); }
+.logo-mark {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 10px; background: var(--blue); color: #fff;
+}
+.main-nav ul { display: flex; gap: 32px; }
+.main-nav a { font-weight: 500; }
+.main-nav a:hover { color: var(--blue); }
+.nav-toggle { display: none; background: none; border: 0; font-size: 1.6rem; cursor: pointer; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; padding: 14px 28px; border-radius: 10px;
+  font-weight: 600; border: 2px solid var(--blue);
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-fill { background: var(--blue); color: #fff; }
+.btn-fill:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.btn-outline { background: transparent; color: var(--blue); }   /* transparan + border solid */
+.btn-outline:hover { background: var(--blue); color: #fff; }
+.btn-sm { padding: 10px 20px; }
+
+/* ---------- Hero (flexbox 2 kolom) ---------- */
+.hero {
+  display: flex; align-items: center; gap: 48px;
+  padding: 100px 6vw;
+  background: linear-gradient(180deg, var(--soft), #fff);
+}
+.hero-text { flex: 1; }
+.hero-img  { flex: 1; }
+.hero-img svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 30px rgba(47,75,219,.25)); }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); line-height: 1.1; font-weight: 700; }
+.hero h1 .accent { color: var(--blue); }
+.hero p { margin: 20px 0 28px; font-size: 1.05rem; font-weight: 400; max-width: 34em; }
+.btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Grid helper ---------- */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+/* ---------- Logos ---------- */
+.logos { padding: 60px 6vw; text-align: center; }
+.section-kicker { color: var(--muted); margin-bottom: 28px; }
+.logo-grid { align-items: center; }
+.logo-item {
+  padding: 22px 10px; border-radius: 12px; background: var(--soft);
+  font-weight: 700; font-size: 1.2rem; color: #6b7280; letter-spacing: .02em;
+}
+.logo-item i, .logo-item b { color: var(--blue); font-style: normal; }
+
+/* ---------- Counter ---------- */
+.stats {
+  padding: 90px 6vw; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 40px;   /* direction: bawah */
+}
+.stats h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); max-width: 22em; line-height: 1.25; }
+.counter-row { display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }  /* row + center */
+.counter { display: flex; flex-direction: column; align-items: center; }
+.counter .num { font-size: 3.6rem; font-weight: 700; color: var(--blue-dark); line-height: 1; }
+.counter .label { margin-top: 8px; color: var(--ink); }
+
+/* ---------- Gallery (grid 4, kolom 2 & 4 turun) ---------- */
+.gallery { padding: 60px 6vw 140px; text-align: center; }
+.gallery h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 48px; }
+.photo {
+  aspect-ratio: 3 / 4; border-radius: 18px; position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 18px; color: #fff; font-weight: 600;
+  text-align: left;
+}
+.photo svg { position: absolute; top: 22%; left: 50%; width: 38%; transform: translateX(-50%); opacity: .95; }
+.photo figcaption { display: flex; flex-direction: column; gap: 4px; }
+.photo figcaption strong { font-size: 1.15rem; }
+.photo figcaption span { font-weight: 400; font-size: .9rem; opacity: .92; }
+.photo.offset { margin-top: 80px; }           /* efek zig-zag seperti margin-top di Elementor */
+.p1 { background: linear-gradient(160deg, #4f46e5, #818cf8); }
+.p2 { background: linear-gradient(160deg, #0ea5a4, #22c3a6); }
+.p3 { background: linear-gradient(160deg, #f97316, #fbbf24); }
+.p4 { background: linear-gradient(160deg, #db2777, #f472b6); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #0b1230; color: #cbd5e1; padding: 60px 6vw 24px; }
+.footer-cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.site-footer h3 { color: #fff; margin-bottom: 12px; font-size: 1rem; }
+.site-footer li { margin-bottom: 8px; }
+.site-footer a:hover { color: #fff; }
+.logo.light { color: #fff; margin-bottom: 12px; }
+.logo.light b { color: var(--teal); }
+.copy { margin-top: 40px; padding-top: 18px; border-top: 1px solid #1f2a5a; font-size: .9rem; text-align: center; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .hero { flex-direction: column; padding: 60px 6vw; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .footer-cols { grid-template-columns: 1fr; }
+  .counter-row { gap: 40px; }
+  .nav-toggle { display: block; }
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: 16px 6vw; border-bottom: 1px solid #e5e7eb; }
+  .main-nav.open { display: block; }
+  .main-nav ul { flex-direction: column; gap: 14px; }
+  .site-header > .btn { display: none; }
+}
+@media (max-width: 520px) {
+  .photo.offset { margin-top: 0; }
+}
